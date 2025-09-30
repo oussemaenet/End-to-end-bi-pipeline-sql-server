@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Définition de la dimension Temps pour le cube Analysis Services -->
+<!-- Auteur: Projet UCBL - Décembre 2023 -->
+
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  
+  <ID>DimTemps</ID>
+  <Name>Dimension Temps</Name>
+  <Description>Dimension temporelle pour l'analyse des ventes par période</Description>
+  
+  <!-- ===== ATTRIBUTS ===== -->
+  <Attributes>
+    
+    <!-- Attribut clé : DateKey -->
+    <Attribute>
+      <ID>DateKey</ID>
+      <Name>Date Key</Name>
+      <Description>Clé de la date au format YYYYMMDD</Description>
+      <Type>Key</Type>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>DateKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>Date</DataType>
+        <Source xsi:type="ColumnBinding">
+          <TableID>DimTemps</TableID>
+          <ColumnID>Date</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Annee</AttributeID>
+          <Name>Date Key -> Année</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Trimestre</AttributeID>
+          <Name>Date Key -> Trimestre</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Mois</AttributeID>
+          <Name>Date Key -> Mois</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Semaine</AttributeID>
+          <Name>Date Key -> Semaine</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Jour</AttributeID>
+          <Name>Date Key -> Jour</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    
+    <!-- Attribut Année -->
+    <Attribute>
+      <ID>Annee</ID>
+      <Name>Année</Name>
+      <Description>Année calendaire</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>Annee</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Trimestre</AttributeID>
+          <Name>Année -> Trimestre</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    
+    <!-- Attribut Trimestre -->
+    <Attribute>
+      <ID>Trimestre</ID>
+      <Name>Trimestre</Name>
+      <Description>Trimestre de l'année (1-4)</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>Trimestre</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <Source xsi:type="ExpressionBinding">
+          <Expression>"T" + [Trimestre]</Expression>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Mois</AttributeID>
+          <Name>Trimestre -> Mois</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    
+    <!-- Attribut Mois -->
+    <Attribute>
+      <ID>Mois</ID>
+      <Name>Mois</Name>
+      <Description>Mois de l'année (1-12)</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>Mois</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding">
+          <TableID>DimTemps</TableID>
+          <ColumnID>NomMois</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+    <!-- Attribut Nom du Mois -->
+    <Attribute>
+      <ID>NomMois</ID>
+      <Name>Nom du Mois</Name>
+      <Description>Nom complet du mois</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>NomMois</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+    <!-- Attribut Semaine -->
+    <Attribute>
+      <ID>Semaine</ID>
+      <Name>Semaine</Name>
+      <Description>Numéro de semaine dans l'année</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>Semaine</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <Source xsi:type="ExpressionBinding">
+          <Expression>"S" + FORMAT([Semaine], "00")</Expression>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+    <!-- Attribut Jour -->
+    <Attribute>
+      <ID>Jour</ID>
+      <Name>Jour</Name>
+      <Description>Jour du mois (1-31)</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>Jour</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+    <!-- Attribut Nom du Jour -->
+    <Attribute>
+      <ID>NomJour</ID>
+      <Name>Nom du Jour</Name>
+      <Description>Nom du jour de la semaine</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>NomJour</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+    <!-- Attribut Weekend -->
+    <Attribute>
+      <ID>EstWeekend</ID>
+      <Name>Est Weekend</Name>
+      <Description>Indique si le jour est un weekend</Description>
+      <Type>Regular</Type>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>DimTemps</TableID>
+            <ColumnID>EstWeekend</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <Source xsi:type="ExpressionBinding">
+          <Expression>IIF([EstWeekend], "Weekend", "Semaine")</Expression>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    
+  </Attributes>
+  
+  <!-- ===== HIÉRARCHIES ===== -->
+  <Hierarchies>
+    
+    <!-- Hiérarchie Calendaire -->
+    <Hierarchy>
+      <ID>HierarchieCalendaire</ID>
+      <Name>Calendrier</Name>
+      <Description>Hiérarchie calendaire : Année > Trimestre > Mois > Date</Description>
+      <Levels>
+        <Level>
+          <ID>Annee</ID>
+          <Name>Année</Name>
+          <SourceAttributeID>Annee</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Trimestre</ID>
+          <Name>Trimestre</Name>
+          <SourceAttributeID>Trimestre</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Mois</ID>
+          <Name>Mois</Name>
+          <SourceAttributeID>NomMois</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Date</ID>
+          <Name>Date</Name>
+          <SourceAttributeID>DateKey</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+    
+    <!-- Hiérarchie Semaine -->
+    <Hierarchy>
+      <ID>HierarchieSemaine</ID>
+      <Name>Semaines</Name>
+      <Description>Hiérarchie par semaine : Année > Semaine > Date</Description>
+      <Levels>
+        <Level>
+          <ID>Annee</ID>
+          <Name>Année</Name>
+          <SourceAttributeID>Annee</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Semaine</ID>
+          <Name>Semaine</Name>
+          <SourceAttributeID>Semaine</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Date</ID>
+          <Name>Date</Name>
+          <SourceAttributeID>DateKey</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+    
+  </Hierarchies>
+  
+  <!-- ===== PROPRIÉTÉS ===== -->
+  <Source>
+    <DataSourceViewID>ProjetBI_DSV</DataSourceViewID>
+    <TableID>DimTemps</TableID>
+  </Source>
+  
+  <Type>Time</Type>
+  <UnknownMember>Visible</UnknownMember>
+  <UnknownMemberName>Date Inconnue</UnknownMemberName>
+  <ErrorConfiguration>
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  
+  <StorageMode>Molap</StorageMode>
+  <ProcessingMode>Regular</ProcessingMode>
+  
+</Dimension>

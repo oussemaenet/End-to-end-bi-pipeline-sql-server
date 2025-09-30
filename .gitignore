@@ -1,0 +1,45 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers SQL Server
+*.mdf
+*.ldf
+*.bak
+*.trn
+
+# Power BI
+*.pbix
+*.pbit
+
+# Logs et temporaires
+*.log
+*.tmp
+temp/
+logs/
+backup/
+
+# Configuration locale
+appsettings.local.json
+connectionstrings.config
+web.config.local
+
+# Node modules (si applicable)
+node_modules/
+npm-debug.log*
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+bin/
+obj/
+
+# Fichiers de cache
+.cache/
+*.cache
+
+# Fichiers sensibles
+*.key
+*.pem
+secrets/

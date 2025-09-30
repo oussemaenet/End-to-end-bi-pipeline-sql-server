@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Définition du cube Analysis Services pour le projet BI UCBL -->
+<!-- Auteur: Projet UCBL - Décembre 2023 -->
+
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  
+  <ID>CubeVentesUCBL</ID>
+  <Name>Cube Ventes UCBL</Name>
+  <Description>Cube OLAP pour l'analyse des ventes - Projet BI UCBL Décembre 2023</Description>
+  
+  <!-- ===== DIMENSIONS ===== -->
+  <Dimensions>
+    
+    <!-- Dimension Temps -->
+    <Dimension>
+      <ID>DimTemps</ID>
+      <Name>Temps</Name>
+      <DimensionID>DimTemps</DimensionID>
+      <Attributes>
+        <Attribute>
+          <ID>DateKey</ID>
+          <Name>Date</Name>
+          <Type>Key</Type>
+          <Usage>Key</Usage>
+        </Attribute>
+        <Attribute>
+          <ID>Annee</ID>
+          <Name>Année</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Trimestre</ID>
+          <Name>Trimestre</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Mois</ID>
+          <Name>Mois</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>NomMois</ID>
+          <Name>Nom Mois</Name>
+          <Type>Regular</Type>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <ID>HierarchieTemps</ID>
+          <Name>Hiérarchie Temps</Name>
+          <Levels>
+            <Level>
+              <ID>Annee</ID>
+              <Name>Année</Name>
+              <SourceAttributeID>Annee</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>Trimestre</ID>
+              <Name>Trimestre</Name>
+              <SourceAttributeID>Trimestre</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>Mois</ID>
+              <Name>Mois</Name>
+              <SourceAttributeID>NomMois</SourceAttributeID>
+            </Level>
+          </Levels>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    
+    <!-- Dimension Produit -->
+    <Dimension>
+      <ID>DimProduit</ID>
+      <Name>Produit</Name>
+      <DimensionID>DimProduit</DimensionID>
+      <Attributes>
+        <Attribute>
+          <ID>ProduitKey</ID>
+          <Name>Produit</Name>
+          <Type>Key</Type>
+          <Usage>Key</Usage>
+        </Attribute>
+        <Attribute>
+          <ID>NomProduit</ID>
+          <Name>Nom Produit</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Categorie</ID>
+          <Name>Catégorie</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Marque</ID>
+          <Name>Marque</Name>
+          <Type>Regular</Type>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <ID>HierarchieProduit</ID>
+          <Name>Hiérarchie Produit</Name>
+          <Levels>
+            <Level>
+              <ID>Categorie</ID>
+              <Name>Catégorie</Name>
+              <SourceAttributeID>Categorie</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>Marque</ID>
+              <Name>Marque</Name>
+              <SourceAttributeID>Marque</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>NomProduit</ID>
+              <Name>Produit</Name>
+              <SourceAttributeID>NomProduit</SourceAttributeID>
+            </Level>
+          </Levels>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    
+    <!-- Dimension Client -->
+    <Dimension>
+      <ID>DimClient</ID>
+      <Name>Client</Name>
+      <DimensionID>DimClient</DimensionID>
+      <Attributes>
+        <Attribute>
+          <ID>ClientKey</ID>
+          <Name>Client</Name>
+          <Type>Key</Type>
+          <Usage>Key</Usage>
+        </Attribute>
+        <Attribute>
+          <ID>NomComplet</ID>
+          <Name>Nom Complet</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Ville</ID>
+          <Name>Ville</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Region</ID>
+          <Name>Région</Name>
+          <Type>Regular</Type>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <ID>HierarchieGeographique</ID>
+          <Name>Hiérarchie Géographique</Name>
+          <Levels>
+            <Level>
+              <ID>Region</ID>
+              <Name>Région</Name>
+              <SourceAttributeID>Region</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>Ville</ID>
+              <Name>Ville</Name>
+              <SourceAttributeID>Ville</SourceAttributeID>
+            </Level>
+            <Level>
+              <ID>Client</ID>
+              <Name>Client</Name>
+              <SourceAttributeID>NomComplet</SourceAttributeID>
+            </Level>
+          </Levels>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    
+    <!-- Dimension Magasin -->
+    <Dimension>
+      <ID>DimMagasin</ID>
+      <Name>Magasin</Name>
+      <DimensionID>DimMagasin</DimensionID>
+      <Attributes>
+        <Attribute>
+          <ID>MagasinKey</ID>
+          <Name>Magasin</Name>
+          <Type>Key</Type>
+          <Usage>Key</Usage>
+        </Attribute>
+        <Attribute>
+          <ID>NomMagasin</ID>
+          <Name>Nom Magasin</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Ville</ID>
+          <Name>Ville</Name>
+          <Type>Regular</Type>
+        </Attribute>
+        <Attribute>
+          <ID>Region</ID>
+          <Name>Région</Name>
+          <Type>Regular</Type>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    
+  </Dimensions>
+  
+  <!-- ===== GROUPES DE MESURES ===== -->
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>FactVentes</ID>
+      <Name>Ventes</Name>
+      <Description>Groupe de mesures pour les données de ventes</Description>
+      
+      <!-- Mesures -->
+      <Measures>
+        <Measure>
+          <ID>Quantite</ID>
+          <Name>Quantité</Name>
+          <Description>Quantité totale vendue</Description>
+          <AggregateFunction>Sum</AggregateFunction>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>FactVentes</TableID>
+              <ColumnID>Quantite</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        
+        <Measure>
+          <ID>MontantVente</ID>
+          <Name>Montant Vente</Name>
+          <Description>Montant total des ventes</Description>
+          <AggregateFunction>Sum</AggregateFunction>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>FactVentes</TableID>
+              <ColumnID>MontantVente</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>Currency</FormatString>
+        </Measure>
+        
+        <Measure>
+          <ID>MontantNet</ID>
+          <Name>Montant Net</Name>
+          <Description>Montant net après remises</Description>
+          <AggregateFunction>Sum</AggregateFunction>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>FactVentes</TableID>
+              <ColumnID>MontantNet</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>Currency</FormatString>
+        </Measure>
+        
+        <Measure>
+          <ID>NombreVentes</ID>
+          <Name>Nombre de Ventes</Name>
+          <Description>Nombre total de transactions</Description>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>FactVentes</TableID>
+              <ColumnID>VenteKey</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        
+        <Measure>
+          <ID>PrixMoyen</ID>
+          <Name>Prix Moyen</Name>
+          <Description>Prix moyen par unité</Description>
+          <AggregateFunction>Sum</AggregateFunction>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>FactVentes</TableID>
+              <ColumnID>PrixUnitaire</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>Currency</FormatString>
+        </Measure>
+      </Measures>
+      
+      <!-- Relations avec les dimensions -->
+      <Dimensions>
+        <Dimension>
+          <CubeDimensionID>DimTemps</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>DateKey</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>FactVentes</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <Dimension>
+          <CubeDimensionID>DimProduit</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>ProduitKey</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>FactVentes</TableID>
+                    <ColumnID>ProduitKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <Dimension>
+          <CubeDimensionID>DimClient</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>ClientKey</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>FactVentes</TableID>
+                    <ColumnID>ClientKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <Dimension>
+          <CubeDimensionID>DimMagasin</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>MagasinKey</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>FactVentes</TableID>
+                    <ColumnID>MagasinKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      
+      <!-- Source de données -->
+      <Source>
+        <DataSourceViewID>ProjetBI_DSV</DataSourceViewID>
+        <TableID>FactVentes</TableID>
+      </Source>
+      
+    </MeasureGroup>
+  </MeasureGroups>
+  
+  <!-- ===== CALCULS MDX ===== -->
+  <MdxScripts>
+    <MdxScript>
+      <ID>MdxScript</ID>
+      <Name>Script MDX</Name>
+      <Commands>
+        <Command>
+          <Text>
+            -- Calculs personnalisés pour le cube
+            CALCULATE;
+            
+            -- Membre calculé : Évolution par rapport à l'année précédente
+            CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA]
+            AS ([Measures].[Montant Net], ParallelPeriod([DimTemps].[HierarchieTemps].[Annee], 1)) 
+               / ([Measures].[Montant Net], ParallelPeriod([DimTemps].[HierarchieTemps].[Annee], 1)) - 1,
+            FORMAT_STRING = "Percent",
+            VISIBLE = 1;
+            
+            -- Membre calculé : Part de marché par catégorie
+            CREATE MEMBER CURRENTCUBE.[Measures].[Part Categorie]
+            AS [Measures].[Montant Net] / ([Measures].[Montant Net], [DimProduit].[Categorie].CurrentMember.Parent),
+            FORMAT_STRING = "Percent",
+            VISIBLE = 1;
+            
+            -- Membre calculé : Marge (simulation)
+            CREATE MEMBER CURRENTCUBE.[Measures].[Marge Estimee]
+            AS [Measures].[Montant Net] * 0.25,
+            FORMAT_STRING = "Currency",
+            VISIBLE = 1;
+          </Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+  
+  <!-- ===== PROPRIÉTÉS DU CUBE ===== -->
+  <Source>
+    <DataSourceViewID>ProjetBI_DSV</DataSourceViewID>
+  </Source>
+  
+  <StorageMode>Molap</StorageMode>
+  <ProcessingMode>Regular</ProcessingMode>
+  <State>Processed</State>
+  
+</Cube>
