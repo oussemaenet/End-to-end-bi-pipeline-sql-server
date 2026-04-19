@@ -298,9 +298,6 @@ class DashboardApp {
         
         // Ajouter la classe active au lien cliqué
         target.classList.add('active');
-        
-        // Ici, vous pourriez ajouter la logique pour changer de vue
-        console.log('Navigation vers:', target.textContent);
     }
 
     /**
@@ -425,10 +422,10 @@ class DashboardApp {
 
     /**
      * Afficher un message de succès
+     * TODO : remplacer par une notification toast dédiée
      */
     showSuccess(message) {
-        console.log(message);
-        // Ici, vous pourriez ajouter une notification toast de succès
+        // placeholder — à brancher sur un système de toast
     }
 }
 

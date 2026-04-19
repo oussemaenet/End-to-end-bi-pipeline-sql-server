@@ -1,5 +1,6 @@
--- Script de création de la base de données pour le projet BI
--- Auteur: Oussema Abdelmoula Projet UCBL - Décembre 2023
+-- Script de création de la base de données pour le projet BI.
+-- Crée la base ProjetBI_UCBL ainsi que le schéma [dw] utilisé par le data warehouse.
+-- Auteur : Oussema Abdelmoula — Projet UCBL, décembre 2023.
 
 USE master;
 GO
@@ -12,20 +13,10 @@ BEGIN
 END
 GO
 
--- Créer la nouvelle base de données
-CREATE DATABASE ProjetBI_UCBL
-ON 
-( NAME = 'ProjetBI_UCBL_Data',
-  FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL\DATA\ProjetBI_UCBL.mdf',
-  SIZE = 100MB,
-  MAXSIZE = 1GB,
-  FILEGROWTH = 10MB )
-LOG ON 
-( NAME = 'ProjetBI_UCBL_Log',
-  FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL\DATA\ProjetBI_UCBL.ldf',
-  SIZE = 10MB,
-  MAXSIZE = 100MB,
-  FILEGROWTH = 5MB );
+-- Créer la base de données en laissant SQL Server choisir l'emplacement des
+-- fichiers (configuration par défaut de l'instance). Ajouter une clause ON/LOG ON
+-- si vous devez piloter finement la taille initiale ou le chemin des fichiers.
+CREATE DATABASE ProjetBI_UCBL;
 GO
 
 -- Utiliser la nouvelle base de données
